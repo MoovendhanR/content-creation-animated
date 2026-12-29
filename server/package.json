@@ -1,0 +1,19 @@
+{
+  "name": "kids-video-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "worker": "node src/worker.js"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.240",
+    "@remotion/renderer": "^4.0.240",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "googleapis": "^144.0.0",
+    "mongoose": "^8.9.5"
+  }
+}

@@ -22,3 +22,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 node_modules
+client/node_modules
+server/node_modules
+remotion/node_modules
+.env
+.env.*
+!server/.env.example
+rendered/
+dist/
+build/
+*.tsbuildinfo
