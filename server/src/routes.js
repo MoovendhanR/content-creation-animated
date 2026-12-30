@@ -1,5 +1,4 @@
 import express from 'express';
-import path from 'node:path';
 import {google} from 'googleapis';
 import VideoJob from './models/VideoJob.js';
 
@@ -8,13 +7,25 @@ const router = express.Router();
 router.post('/jobs', async (req, res, next) => {
   try {
     const {theme, durationSeconds, backgroundLullabyPath, title, description, tags, items} = req.body;
+    if (!['high-contrast-sensory', 'toddler-flashcards'].includes(theme)) {
+      return res.status(400).json({error: 'theme must be high-contrast-sensory or toddler-flashcards'});
+    }
+    if (!title?.trim()) return res.status(400).json({error: 'title is required'});
+    const numericDuration = Number(durationSeconds);
+    if (!Number.isInteger(numericDuration) || numericDuration < 3 || numericDuration > 300) {
+      return res.status(400).json({error: 'durationSeconds must be an integer from 3 to 300'});
+    }
+    const normalizedTags = (Array.isArray(tags) ? tags : [])
+      .map((tag) => String(tag).trim())
+      .filter(Boolean)
+      .slice(0, 20);
     const job = await VideoJob.create({
       theme,
-      durationSeconds,
+      durationSeconds: numericDuration,
       backgroundLullabyPath: backgroundLullabyPath || '',
-      title,
-      description,
-      tags: Array.isArray(tags) ? tags : [],
+      title: title.trim(),
+      description: typeof description === 'string' ? description : '',
+      tags: normalizedTags,
       items: Array.isArray(items) ? items : [
         {label: 'Red', icon: 'circle', color: '#ef4444'},
         {label: 'Sun', icon: 'sun', color: '#facc15'},
