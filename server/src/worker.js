@@ -108,11 +108,16 @@ async function processJob(job) {
       outputLocation: outputPath,
       inputProps,
       onProgress: ({progress}) => {
-        if (progress === 0 || Math.round(progress * 10) % 2 === 0) {
-          console.log(`[worker] Render ${job._id}: ${Math.round(progress * 100)}%`);
+        const percent = Math.floor(progress * 100);
+        if (percent === 0 || percent % 20 === 0) {
+          console.log(`[worker] Render ${job._id}: ${percent}%`);
         }
       }
     });
+
+    if (!fs.existsSync(outputPath) || fs.statSync(outputPath).size === 0) {
+      throw new Error(`Remotion did not produce a valid MP4: ${outputPath}`);
+    }
 
     await VideoJob.updateOne({_id: job._id}, {renderedFilePath: outputPath, status: 'uploading'});
     const youtubeVideoId = await uploadToYouTube(job, outputPath);
