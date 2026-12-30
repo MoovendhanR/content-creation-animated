@@ -27,15 +27,18 @@ function createYouTubeClient() {
   return google.youtube({version: 'v3', auth});
 }
 
+function getYouTubePrivacyStatus() {
+  const configuredStatus = String(process.env.YOUTUBE_PRIVACY_STATUS || 'private').toLowerCase();
+  return ['private', 'unlisted', 'public'].includes(configuredStatus)
+    ? configuredStatus
+    : 'private';
+}
+
 async function uploadToYouTube(job, renderedFilePath) {
   const youtube = createYouTubeClient();
   if (!youtube) throw new Error('YOUTUBE_REFRESH_TOKEN is not configured');
 
-  const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS === 'public'
-    ? 'public'
-    : process.env.YOUTUBE_PRIVACY_STATUS === 'unlisted'
-      ? 'unlisted'
-      : 'private';
+  const privacyStatus = getYouTubePrivacyStatus();
 
   const response = await youtube.videos.insert({
     part: ['snippet', 'status'],
