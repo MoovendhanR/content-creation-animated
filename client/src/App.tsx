@@ -30,6 +30,7 @@ export default function App() {
   const [durationSeconds, setDurationSeconds] = useState(15);
   const [audioFile, setAudioFile] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const loadJobs = async () => {
     const response = await fetch('/api/jobs');
@@ -45,6 +46,7 @@ export default function App() {
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setSubmitting(true);
+    setSubmitError('');
     try {
       const response = await fetch('/api/jobs', {
         method: 'POST',
@@ -58,7 +60,7 @@ export default function App() {
       if (!response.ok) throw new Error((await response.json()).error || 'Could not create job');
       await loadJobs();
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Could not create job');
+      setSubmitError(error instanceof Error ? error.message : 'Could not create job');
     } finally {
       setSubmitting(false);
     }
@@ -98,6 +100,7 @@ export default function App() {
           <button disabled={submitting} className="w-full rounded-lg bg-violet-600 px-4 py-3 font-semibold text-white disabled:opacity-50">
             {submitting ? 'Creating...' : 'Create video'}
           </button>
+          {submitError && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{submitError}</p>}
         </form>
 
         <section>
