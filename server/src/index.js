@@ -16,6 +16,13 @@ app.use(express.json({limit: '1mb'}));
 app.use('/api', routes);
 app.use('/files', express.static(renderedDir));
 
+app.get('/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    mongodb: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+  });
+});
+
 app.use((error, _req, res, _next) => {
   console.error(error);
   res.status(error.status || 500).json({error: error.message || 'Server error'});
