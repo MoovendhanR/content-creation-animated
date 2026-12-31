@@ -26,10 +26,13 @@ function Icon({icon, color}: {icon: string; color: string}) {
 export const ToddlerFlashcards = ({items, audioFile, durationInFrames}: FlashcardProps) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const cardDuration = Math.max(90, Math.floor(durationInFrames / Math.max(items.length, 1)));
-  const index = Math.min(items.length - 1, Math.floor(frame / cardDuration));
+  const safeItems = items.length > 0
+    ? items
+    : [{label: 'Color', icon: 'circle', color: '#60a5fa'}];
+  const cardDuration = Math.max(90, Math.floor(durationInFrames / safeItems.length));
+  const index = Math.min(safeItems.length - 1, Math.floor(frame / cardDuration));
   const local = frame - index * cardDuration;
-  const item = items[index] || items[0] || {label: 'Color', icon: 'circle', color: '#60a5fa'};
+  const item = safeItems[index];
   const entrance = spring({frame: local, fps, config: {damping: 12, stiffness: 120, mass: 0.8}});
   const float = interpolate(local, [0, cardDuration / 2, cardDuration], [-12, 12, -12], {extrapolateRight: 'clamp'});
   const fadeOut = interpolate(local, [cardDuration - 20, cardDuration], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
