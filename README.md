@@ -18,6 +18,20 @@ A modular MERN and Remotion application for generating toddler-friendly animated
 
 The API runs at `http://localhost:5000`; the dashboard runs at `http://localhost:5173`.
 
+## Verify the system
+
+Check API availability with:
+
+```powershell
+Invoke-RestMethod http://localhost:5000/health
+```
+
+Build the dashboard and Remotion bundles with:
+
+```powershell
+npm run build
+```
+
 ## YouTube OAuth
 
 Create a Google OAuth web client and enable YouTube Data API v3. Set `YOUTUBE_REDIRECT_URI` to `http://localhost:5000/api/oauth/callback`, then open:
