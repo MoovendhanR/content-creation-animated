@@ -151,3 +151,12 @@ async function workerLoop() {
 }
 
 workerLoop();
+
+async function shutdown(signal) {
+  console.log(`[worker] Received ${signal}; shutting down`);
+  await mongoose.disconnect();
+  process.exit(0);
+}
+
+process.once('SIGINT', () => void shutdown('SIGINT'));
+process.once('SIGTERM', () => void shutdown('SIGTERM'));
