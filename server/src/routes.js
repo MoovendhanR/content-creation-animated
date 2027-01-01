@@ -60,7 +60,7 @@ router.get('/jobs/summary/status', async (_req, res, next) => {
 
 router.get('/jobs/:id', async (req, res, next) => {
   try {
-    const job = await VideoJob.findById(req.params.id);
+    const job = await VideoJob.findById(req.params.id).lean();
     if (!job) return res.status(404).json({error: 'Video job not found'});
     res.json(job);
   } catch (error) {
