@@ -11,7 +11,8 @@ const port = Number(process.env.PORT || 5000);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const renderedDir = path.resolve(__dirname, '../../rendered');
 
-app.use(cors());
+const corsOrigin = process.env.CLIENT_ORIGIN;
+app.use(cors(corsOrigin ? {origin: corsOrigin} : undefined));
 app.use(express.json({limit: '1mb'}));
 app.use('/api', routes);
 app.use('/files', express.static(renderedDir));
