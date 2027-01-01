@@ -132,6 +132,13 @@ async function processJob(job) {
 
 async function workerLoop() {
   await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/kids-video-creator');
+  const resetResult = await VideoJob.updateMany(
+    {status: {$in: ['rendering', 'uploading']}},
+    {$set: {status: 'queued', errorLog: 'Requeued after worker restart'}}
+  );
+  if (resetResult.modifiedCount > 0) {
+    console.log(`[worker] Requeued ${resetResult.modifiedCount} interrupted job(s)`);
+  }
   console.log('[worker] Connected to MongoDB');
   const pollInterval = Number(process.env.WORKER_POLL_INTERVAL_MS || 5000);
 
