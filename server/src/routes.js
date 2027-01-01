@@ -69,6 +69,21 @@ router.get('/jobs/:id', async (req, res, next) => {
   }
 });
 
+router.post('/jobs/:id/retry', async (req, res, next) => {
+  try {
+    const job = await VideoJob.findOneAndUpdate(
+      {_id: req.params.id, status: 'failed'},
+      {$set: {status: 'queued', errorLog: '', youtubeVideoId: ''}},
+      {new: true}
+    );
+    if (!job) return res.status(404).json({error: 'Failed video job not found'});
+    res.json(job);
+  } catch (error) {
+    if (error.name === 'CastError') return res.status(404).json({error: 'Failed video job not found'});
+    next(error);
+  }
+});
+
 function createOAuthClient() {
   return new google.auth.OAuth2(
     process.env.YOUTUBE_CLIENT_ID,
