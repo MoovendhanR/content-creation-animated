@@ -47,6 +47,17 @@ router.get('/jobs', async (_req, res, next) => {
   }
 });
 
+router.get('/jobs/summary/status', async (_req, res, next) => {
+  try {
+    const counts = await VideoJob.aggregate([
+      {$group: {_id: '$status', count: {$sum: 1}}}
+    ]);
+    res.json(Object.fromEntries(counts.map(({_id, count}) => [_id, count])));
+  } catch (error) {
+    next(error);
+  }
+});
+
 router.get('/jobs/:id', async (req, res, next) => {
   try {
     const job = await VideoJob.findById(req.params.id);
