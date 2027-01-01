@@ -32,6 +32,15 @@ Build the dashboard and Remotion bundles with:
 npm run build
 ```
 
+## API endpoints
+
+- `POST /api/jobs` creates a render job.
+- `GET /api/jobs` lists recent jobs.
+- `GET /api/jobs/:id` returns one job.
+- `GET /api/jobs/summary/status` aggregates jobs by status.
+- `POST /api/jobs/:id/retry` requeues a failed job.
+- `GET /health` reports API and MongoDB readiness.
+
 ## YouTube OAuth
 
 Create a Google OAuth web client and enable YouTube Data API v3. Set `YOUTUBE_REDIRECT_URI` to `http://localhost:5000/api/oauth/callback`, then open:
