@@ -41,7 +41,7 @@ router.post('/jobs', async (req, res, next) => {
 
 router.get('/jobs', async (_req, res, next) => {
   try {
-    res.json(await VideoJob.find().sort({createdAt: -1}).limit(100));
+    res.json(await VideoJob.find().sort({createdAt: -1}).limit(100).lean());
   } catch (error) {
     next(error);
   }
