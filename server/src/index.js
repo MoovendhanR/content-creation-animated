@@ -31,4 +31,14 @@ app.use((error, _req, res, _next) => {
 
 await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/kids-video-creator');
 console.log('Connected to MongoDB');
-app.listen(port, () => console.log(`API listening on http://localhost:${port}`));
+const server = app.listen(port, () => console.log(`API listening on http://localhost:${port}`));
+
+async function shutdown(signal) {
+  console.log(`Received ${signal}; closing API`);
+  await new Promise((resolve) => server.close(resolve));
+  await mongoose.disconnect();
+  process.exit(0);
+}
+
+process.once('SIGINT', () => void shutdown('SIGINT'));
+process.once('SIGTERM', () => void shutdown('SIGTERM'));
