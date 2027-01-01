@@ -43,6 +43,16 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, []);
 
+  const retryJob = async (id: string) => {
+    const response = await fetch(`/api/jobs/${id}/retry`, {method: 'POST'});
+    if (!response.ok) {
+      const body = await response.json();
+      setSubmitError(body.error || 'Could not retry job');
+      return;
+    }
+    await loadJobs();
+  };
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setSubmitting(true);
@@ -118,6 +128,11 @@ export default function App() {
                 {job.youtubeVideoId && <p className="mt-2 text-sm text-slate-600">YouTube: <code>{job.youtubeVideoId}</code></p>}
                 {job.renderedFilePath && <video controls className="mt-3 aspect-video w-full rounded-lg bg-black" src={`/files/${encodeURIComponent(job.renderedFilePath.split(/[/\\\\]/).pop() || '')}`} />}
                 {job.errorLog && <p className="mt-2 rounded bg-red-50 p-2 text-sm text-red-700">{job.errorLog}</p>}
+                {job.status === 'failed' && (
+                  <button type="button" onClick={() => void retryJob(job._id)} className="mt-3 rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700">
+                    Retry job
+                  </button>
+                )}
               </article>
             ))}
             {jobs.length === 0 && <p className="rounded-xl border border-dashed p-8 text-center text-slate-500">No video jobs yet.</p>}
