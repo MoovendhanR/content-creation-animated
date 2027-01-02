@@ -55,6 +55,7 @@ export default function App() {
   }, []);
 
   const retryJob = async (id: string) => {
+    setSubmitError('');
     const response = await fetch(`/api/jobs/${id}/retry`, {method: 'POST'});
     if (!response.ok) {
       const body = await response.json();
