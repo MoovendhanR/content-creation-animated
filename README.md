@@ -41,6 +41,10 @@ npm run build
 - `POST /api/jobs/:id/retry` requeues a failed job.
 - `GET /health` reports API and MongoDB readiness.
 
+## Generated output
+
+Rendered MP4 files are stored in `rendered/` and served by the API at `/files/<filename>`. Worker restart recovery requeues interrupted render and upload jobs.
+
 ## YouTube OAuth
 
 Create a Google OAuth web client and enable YouTube Data API v3. Set `YOUTUBE_REDIRECT_URI` to `http://localhost:5000/api/oauth/callback`, then open:
