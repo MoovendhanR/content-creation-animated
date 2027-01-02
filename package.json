@@ -6,6 +6,7 @@
     "dev": "concurrently -n server,client,remotion -c magenta,cyan,yellow \"npm run dev -w server\" \"npm run dev -w client\" \"npm run dev -w remotion\"",
     "worker": "npm run worker -w server",
     "build": "npm run build -w client && npm run build -w remotion",
+    "check": "npm run build -w client && npm run build -w remotion",
     "start": "npm run start -w server"
   },
   "devDependencies": {
