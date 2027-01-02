@@ -32,3 +32,4 @@ rendered/
 dist/
 build/
 *.tsbuildinfo
+remotion/public/lullaby-*
