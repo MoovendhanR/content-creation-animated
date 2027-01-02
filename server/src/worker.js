@@ -141,7 +141,10 @@ async function workerLoop() {
     console.log(`[worker] Requeued ${resetResult.modifiedCount} interrupted job(s)`);
   }
   console.log('[worker] Connected to MongoDB');
-  const pollInterval = Number(process.env.WORKER_POLL_INTERVAL_MS || 5000);
+  const configuredPollInterval = Number(process.env.WORKER_POLL_INTERVAL_MS || 5000);
+  const pollInterval = Number.isFinite(configuredPollInterval)
+    ? Math.max(1000, configuredPollInterval)
+    : 5000;
 
   while (true) {
     try {
