@@ -46,6 +46,7 @@ async function uploadToYouTube(job, renderedFilePath) {
       snippet: {
         title: job.title,
         description: job.description,
+        categoryId: '27',
         tags: job.tags
       },
       status: {
