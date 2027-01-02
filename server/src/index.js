@@ -20,7 +20,8 @@ app.use('/files', express.static(renderedDir));
 app.get('/health', (_req, res) => {
   res.json({
     status: 'ok',
-    mongodb: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+    mongodb: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    uptimeSeconds: Math.floor(process.uptime())
   });
 });
 
