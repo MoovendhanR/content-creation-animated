@@ -32,8 +32,10 @@ export default function App() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [pollError, setPollError] = useState('');
+  const [loadingJobs, setLoadingJobs] = useState(true);
 
   const loadJobs = async () => {
+    setLoadingJobs(true);
     try {
       const response = await fetch('/api/jobs');
       if (!response.ok) throw new Error('Could not refresh video jobs');
@@ -41,6 +43,8 @@ export default function App() {
       setPollError('');
     } catch (error) {
       setPollError(error instanceof Error ? error.message : 'Could not refresh video jobs');
+    } finally {
+      setLoadingJobs(false);
     }
   };
 
@@ -123,6 +127,7 @@ export default function App() {
         <section>
           <h2 className="mb-3 text-xl font-semibold">Job queue</h2>
           {pollError && <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{pollError}</p>}
+          {loadingJobs && jobs.length === 0 && <p className="mb-3 text-sm text-slate-500">Loading jobs...</p>}
           <div className="space-y-3">
             {jobs.map((job) => (
               <article key={job._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
